@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itemized Web &amp; Digital Services Rate Card — Beatrix Ayache</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1F3A52;
+      --slate: #2E5266;
+      --teal: #3D7A8A;
+      --teal-light: #EBF4F6;
+      --bg: #F4F7F9;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #DCE3EA;
+      --accent-gold: #C8963E;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      box-shadow: 0 10px 25px rgba(31, 58, 82, 0.14);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .header-left .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header-left h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header-left p {
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .header-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      min-width: 260px;
+    }
+
+    .header-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .header-meta div:last-child {
+      margin-bottom: 0;
+    }
+
+    .header-meta span.label {
+      color: #CBD5E1;
+    }
+
+    .header-meta span.val {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Card Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-header span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FAFBFD;
+    }
+
+    .task-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--slate);
+      background: var(--teal-light);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cat-web { background: #E0F2FE; color: #0369A1; }
+    .cat-mgt { background: #FEF3C7; color: #92400E; }
+    .cat-soc { background: #DCFCE7; color: #166534; }
+
+    .task-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .task-scope {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .fee-val {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14.5px;
+    }
+
+    .btn-add {
+      background: var(--teal-light);
+      color: var(--navy);
+      border: 1px solid #C5DCE2;
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Quote Estimator */
+    .quote-summary-bar {
+      background: #F8FAFC;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .quote-total-box {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .quote-total-box .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .quote-total-box .amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .qty-input {
+      width: 64px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: #DC2626;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .btn-remove:hover {
+      text-decoration: underline;
+    }
+
+    .btn-clear {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* Print Styling */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .controls-bar, .no-print {
+        display: none !important;
+      }
+      .section-card, .header-card {
+        box-shadow: none;
+        border: 1px solid #CBD5E1;
+      }
+      .header-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-left">
+        <span class="badge">Per-Task Service Schedule</span>
+        <h1>Web &amp; Digital Services Rate Card</h1>
+        <p>Transparent flat-fee pricing for landing pages, website management, and social media.</p>
+         <p>https://sellingaccra.com/</p>
+      </div>
+      <div class="header-meta">
+        <div><span class="label">Prepared For:</span><span class="val">Beatrix Ayache (Selling Accra)</span></div>
+        <div><span class="label">Prepared By:</span><span class="val">Brian D. Gicaro</span></div>
+        <div><span class="label">Effective Date:</span><span class="val">December 5, 2026</span></div>
+        <div><span class="label">Payment Method:</span><span class="val">Wise (USD / ACH)</span></div>
+      </div>
+    </header>
+
+    <!-- Controls (only filters) -->
+    <div class="controls-bar no-print">
+      <div class="filter-group" id="categoryFilters">
+        <button class="filter-btn active" data-cat="All">All Services (7)</button>
+        <button class="filter-btn" data-cat="Landing Pages">Landing Pages</button>
+        <button class="filter-btn" data-cat="Website Management">Website Management</button>
+        <button class="filter-btn" data-cat="Social Media">Social Media</button>
+      </div>
+    </div>
+
+    <!-- Rate Card Table -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Itemized Per-Task Rate Schedule</h2>
+        <span>All flat fees include up to 2 rounds of revisions</span>
+      </div>
+      <div class="table-wrap">
+        <table id="rateTable">
+          <thead>
+            <tr>
+              <th>Task ID</th>
+              <th>Category</th>
+              <th>Deliverable &amp; Scope Inclusions</th>
+              <th class="center">Billing Unit</th>
+              <th class="num">Flat Fee (USD)</th>
+              <th class="center no-print">Estimate</th>
+            </tr>
+          </thead>
+          <tbody id="rateTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Quote Calculator -->
+    <section class="section-card" id="quoteSection">
+      <div class="section-header">
+        <h2>Task Estimate &amp; Project Quote Builder</h2>
+        <span>Click "+ Add" on any service above to build a custom task bundle</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task ID</th>
+              <th>Selected Deliverable</th>
+              <th class="center">Billing Unit</th>
+              <th class="num">Unit Rate</th>
+              <th class="center">Qty</th>
+              <th class="num">Line Total</th>
+              <th class="center no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="quoteTableBody"></tbody>
+        </table>
+      </div>
+      <div class="quote-summary-bar">
+        <button class="btn-clear no-print" onclick="clearQuote()">Clear Quote Items</button>
+        <div class="quote-total-box">
+          <div class="label">Estimated Project Total (USD)</div>
+          <div class="amount" id="quoteGrandTotal">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Conditions section removed -->
+  </div>
+
+  <script>
+    const rateCardData = [
+      {
+        id: "WEB-01",
+        category: "Landing Pages",
+        catClass: "cat-web",
+        title: "New Property for Landing Page Campaign",
+        scope: "Developed New Custom build Page, Property Edits & Listing Updates, lead capture form, Add Texts, Add photo, editing photos with watermarks, add descriptions, pricing/availability status updates, mobile-responsive layout",
+        unit: "Per Page",
+        hours: 8,
+        fee: 50
+      },
+    
+      {
+        id: "WEB-02",
+        category: "Landing Pages",
+        catClass: "cat-web",
+        title: "Edit Existing for Landing Page Campaign",
+        scope: "Revision rounds, Text edits and adjustments, Photo swaps or add, pricing/availability status updates, Changes on descriptions ",
+        unit: "Per Page",
+        hours: 8,
+        fee: 35
+      },
+
+      {
+        id: "MGT-01",
+        category: "Website Management",
+        catClass: "cat-mgt",
+        title: "Monthly Website Care & Technical Support",
+        scope: "Weekly core/plugin updates, cloud backups, uptime & security monitoring, plus form delivery fixes, DNS/SSL adjustments & layout/plugin bug resolution",
+        unit: "Per Month",
+        hours: 6.0,
+        fee: 42
+      },
+      {
+        id: "MGT-02",
+        category: "Website Management",
+        catClass: "cat-mgt",
+        title: "On-Page SEO Setup per Page",
+        scope: "Meta titles/descriptions, image alt text, schema markup & search indexing",
+        unit: "Per Page",
+        hours: 1.5,
+        fee: 10
+      },
+      {
+        id: "SOC-01",
+        category: "Social Media",
+        catClass: "cat-soc",
+        title: "Social Media Account Setup & Branding",
+        scope: "FB/IG/LinkedIn page creation, bio optimization, custom cover banner & avatar graphics",
+        unit: "Per Platform",
+        hours: 4.0,
+        fee: 28
+      },
+      {
+        id: "SOC-02",
+        category: "Social Media",
+        catClass: "cat-soc",
+        title: "Single Property Flyer / Social Graphic",
+        scope: "Branded property post or promotional flyer graphic (up to 2 revisions)",
+        unit: "Per Graphic",
+        hours: 1.5,
+        fee: 10
+      },
+      {
+        id: "SOC-03",
+        category: "Social Media",
+        catClass: "cat-soc",
+        title: "Weekly Social Media Management",
+        scope: "3–4 branded posts/week including graphics, captions & scheduling",
+        unit: "Per Week",
+        hours: 5.0,
+        fee: 35
+      }
+    ];
+
+    let activeCategory = "All";
+    let quoteCart = [];
+
+    function formatCurrency(val) {
+      return "$" + Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderRateTable() {
+      const tbody = document.getElementById("rateTableBody");
+      const filtered = activeCategory === "All"
+        ? rateCardData
+        : rateCardData.filter(item => item.category === activeCategory);
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><span class="task-id">${item.id}</span></td>
+          <td><span class="cat-pill ${item.catClass}">${item.category}</span></td>
+          <td>
+            <div class="task-title">${item.title}</div>
+            <div class="task-scope">${item.scope}</div>
+          </td>
+          <td class="center">${item.unit}</td>
+          <td class="num fee-val">${formatCurrency(item.fee)}</td>
+          <td class="center no-print">
+            <button class="btn-add" onclick="addToQuote('${item.id}')">+ Add</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderQuoteTable() {
+      const tbody = document.getElementById("quoteTableBody");
+      if (quoteCart.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="center" style="color: var(--muted); padding: 24px;">
+              No tasks added yet. Click <strong>+ Add</strong> on any service above to calculate an estimate.
+            </td>
+          </tr>
+        `;
+        document.getElementById("quoteGrandTotal").textContent = "$0.00";
+        return;
+      }
+
+      let grandTotal = 0;
+      tbody.innerHTML = quoteCart.map((entry, idx) => {
+        const item = rateCardData.find(d => d.id === entry.id);
+        const lineTotal = item.fee * entry.qty;
+        grandTotal += lineTotal;
+        return `
+          <tr>
+            <td><span class="task-id">${item.id}</span></td>
+            <td><strong>${item.title}</strong></td>
+            <td class="center">${item.unit}</td>
+            <td class="num">${formatCurrency(item.fee)}</td>
+            <td class="center">
+              <input type="number" min="1" max="99" class="qty-input" value="${entry.qty}"
+                onchange="updateQty(${idx}, this.value)" />
+            </td>
+            <td class="num fee-val">${formatCurrency(lineTotal)}</td>
+            <td class="center no-print">
+              <button class="btn-remove" onclick="removeQuoteItem(${idx})">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("quoteGrandTotal").textContent = formatCurrency(grandTotal);
+    }
+
+    function addToQuote(id) {
+      const existing = quoteCart.find(entry => entry.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        quoteCart.push({ id, qty: 1 });
+      }
+      renderQuoteTable();
+    }
+
+    function updateQty(index, newVal) {
+      const qty = Math.max(1, parseInt(newVal, 10) || 1);
+      quoteCart[index].qty = qty;
+      renderQuoteTable();
+    }
+
+    function removeQuoteItem(index) {
+      quoteCart.splice(index, 1);
+      renderQuoteTable();
+    }
+
+    function clearQuote() {
+      quoteCart = [];
+      renderQuoteTable();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderRateTable();
+      });
+    });
+
+    // Initial render
+    renderRateTable();
+    renderQuoteTable();
+  </script>
+</body>
+</html>
